@@ -35,15 +35,24 @@ const CATEGORIAS: CategoryCircle[] = [TODOS_LOS_VINOS, ...CATEGORIAS_TIENDA];
   Bodegas que trabajamos, para la tira que cierra el recorrido de producto.
   Los logos son los oficiales, bajados del sitio de cada bodega.
 
-  Van 15 de las 24 del listado de stock. Las que faltan no tienen sitio
-  propio —se venden por Instagram o por vinotecas— y hay que pedirle el
-  archivo a cada una: Vista Grande, Scotti Wines, Stella Crinita, Los
-  Dragones, El Mirlo, Rocamadre, Urqo y Yanay. "CrowdFarming (autor)" no es
-  una bodega, es la vía por la que entra, así que no lleva logo.
+  Van 20. Las quince primeras salieron del sitio de cada bodega; las últimas
+  cinco las mandó el cliente en noviembre.
+
+  Siguen faltando las que no tienen sitio propio —se venden por Instagram o
+  por vinotecas— y hay que pedirle el archivo a cada una: Vista Grande,
+  Scotti Wines, Stella Crinita, Los Dragones, El Mirlo, Rocamadre, Urqo y
+  Yanay. "CrowdFarming (autor)" no es una bodega, es la vía por la que entra,
+  así que no lleva logo.
 
   Varios venían en blanco sobre transparente, pensados para fondo oscuro, y
   se invirtieron para que se lean sobre crema: Otronia, El Porvenir, Familia
   Rubino y Humanao.
+
+  Todos los archivos siguen la misma receta: recortados al contenido, fondo
+  transparente y 120px de alto. La tira los muestra a 54px de alto con el
+  ancho libre, así que lo único que empareja la fila es que ninguno traiga
+  margen propio: un logo con aire alrededor se ve más chico que los demás sin
+  que se note por qué.
 */
 const BODEGAS: LogoBodega[] = [
   { nombre: "Miguel Minni", archivo: "/media/bodegas/miguel-minni.png" },
@@ -61,6 +70,17 @@ const BODEGAS: LogoBodega[] = [
   { nombre: "Penedo Borges", archivo: "/media/bodegas/penedo-borges.png" },
   { nombre: "Matías Riccitelli", archivo: "/media/bodegas/riccitelli.png" },
   { nombre: "Otronia", archivo: "/media/bodegas/otronia.png" },
+  /*
+    Las cinco que mandó el cliente en noviembre. Mismo tratamiento que las
+    otras: recortadas al contenido, fondo transparente y 120px de alto, que es
+    la medida con la que están todas. Catena Zapata, Finca Feliz y Celalla
+    venían sobre blanco y se les sacó el fondo.
+  */
+  { nombre: "Altieri Family Winery", archivo: "/media/bodegas/altieri.png" },
+  { nombre: "Catena Zapata", archivo: "/media/bodegas/catena-zapata.png" },
+  { nombre: "Finca Feliz", archivo: "/media/bodegas/finca-feliz.png" },
+  { nombre: "Atilio Avena", archivo: "/media/bodegas/atilio-avena.png" },
+  { nombre: "Celalla Wines", archivo: "/media/bodegas/celalla.png" },
 ];
 
 
