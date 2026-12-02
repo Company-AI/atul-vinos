@@ -35,14 +35,18 @@ const CATEGORIAS: CategoryCircle[] = [TODOS_LOS_VINOS, ...CATEGORIAS_TIENDA];
   Bodegas que trabajamos, para la tira que cierra el recorrido de producto.
   Los logos son los oficiales, bajados del sitio de cada bodega.
 
-  Van 20. Las quince primeras salieron del sitio de cada bodega; las últimas
-  cinco las mandó el cliente en noviembre.
+  Van 21. Las quince primeras salieron del sitio de cada bodega; las seis
+  últimas las mandó el cliente.
 
-  Siguen faltando las que no tienen sitio propio —se venden por Instagram o
-  por vinotecas— y hay que pedirle el archivo a cada una: Vista Grande,
-  Scotti Wines, Stella Crinita, Los Dragones, El Mirlo, Rocamadre, Urqo y
-  Yanay. "CrowdFarming (autor)" no es una bodega, es la vía por la que entra,
-  así que no lleva logo.
+  El catálogo tiene 30 bodegas cargadas, así que faltan nueve. Ocho no tienen
+  sitio propio —se venden por Instagram o por vinotecas— y hay que pedirle el
+  archivo a cada una: Vista Grande, Scotti Wines, Stella Crinita, Los
+  Dragones, El Mirlo, Rocamadre, Urqo y Yanay.
+
+  La novena es "De Autor", que no es una bodega sino la línea por la que
+  entran algunos vinos, igual que "CrowdFarming (autor)". Esa no lleva logo
+  nunca: si algún día la tira se arma sola desde la base, hay que excluirla a
+  mano.
 
   Varios venían en blanco sobre transparente, pensados para fondo oscuro, y
   se invirtieron para que se lean sobre crema: Otronia, El Porvenir, Familia
@@ -81,6 +85,7 @@ const BODEGAS: LogoBodega[] = [
   { nombre: "Finca Feliz", archivo: "/media/bodegas/finca-feliz.png" },
   { nombre: "Atilio Avena", archivo: "/media/bodegas/atilio-avena.png" },
   { nombre: "Celalla Wines", archivo: "/media/bodegas/celalla.png" },
+  { nombre: "Roberto Bonfanti", archivo: "/media/bodegas/bonfanti.png" },
 ];
 
 
