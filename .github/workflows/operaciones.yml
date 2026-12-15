@@ -25,6 +25,8 @@ on:
           - cargar-datos-de-transferencia
           - ajustar-hero-y-box
           - ordenar-quienes-somos
+          - poner-slide-de-regalos
+          - sacar-slide-de-regalos
       # Sólo los usa "cargar-datos-de-transferencia". Se piden por parámetro y
       # no se guardan en el repositorio: son el nombre, el CUIT y el CBU de una
       # persona, y aunque se publiquen en el checkout, escribirlos en el código
@@ -82,6 +84,8 @@ jobs:
             cargar-datos-de-transferencia)       echo "script=prisma/ops/datos-de-transferencia.ts" >> "$GITHUB_OUTPUT" ;;
             ajustar-hero-y-box)                  echo "script=prisma/ops/hero-y-box.ts" >> "$GITHUB_OUTPUT" ;;
             ordenar-quienes-somos)               echo "script=prisma/ops/quienes-somos.ts" >> "$GITHUB_OUTPUT" ;;
+            poner-slide-de-regalos)              echo "script=prisma/ops/regalos-de-fin-de-ano.ts" >> "$GITHUB_OUTPUT" ;;
+            sacar-slide-de-regalos)              echo "script=prisma/ops/regalos-de-fin-de-ano.ts sacar" >> "$GITHUB_OUTPUT" ;;
             *) echo "Tarea desconocida."; exit 1 ;;
           esac
 

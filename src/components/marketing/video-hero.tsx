@@ -26,6 +26,19 @@ type NetworkInformation = {
  *  - si el video falla, se muestra la fotografía
  *  - se pausa al salir del viewport para no gastar CPU ni batería
  */
+/*
+  Un CTA del hero puede salir del sitio —hoy el de regalos va a WhatsApp— y
+  eso tiene que abrirse aparte: si no, la persona se va de la tienda y vuelve
+  con el botón de atrás, si vuelve. El rel va junto con el target, que sin él
+  la pestaña nueva puede tocar la que la abrió.
+*/
+function afuera(href: string) {
+  return /^https?:\/\//i.test(href) || href.startsWith("mailto:") || href.startsWith("tel:");
+}
+
+const salida = (href: string) =>
+  afuera(href) ? ({ target: "_blank", rel: "noopener noreferrer" } as const) : {};
+
 export function VideoHero({
   data,
   logoUrl,
@@ -217,6 +230,7 @@ export function VideoHero({
                 {data.ctaPrimary.label && (
                   <Link
                     href={data.ctaPrimary.href}
+                    {...salida(data.ctaPrimary.href)}
                     className={buttonVariants({ variant: "primary", size: "lg", uppercase: true })}
                   >
                     {data.ctaPrimary.label}
@@ -225,6 +239,7 @@ export function VideoHero({
                 {data.ctaSecondary.label && (
                   <Link
                     href={data.ctaSecondary.href}
+                    {...salida(data.ctaSecondary.href)}
                     className={buttonVariants({ variant: "outline", size: "lg", uppercase: true })}
                   >
                     {data.ctaSecondary.label}
@@ -386,6 +401,7 @@ export function VideoHero({
           {p.ctaPrimary.label && (
             <Link
               href={p.ctaPrimary.href}
+              {...salida(p.ctaPrimary.href)}
               className={buttonVariants({ variant: "primary", size: "lg", uppercase: true })}
             >
               {p.ctaPrimary.label}
@@ -394,6 +410,7 @@ export function VideoHero({
           {p.ctaSecondary.label && (
             <Link
               href={p.ctaSecondary.href}
+              {...salida(p.ctaSecondary.href)}
               className={buttonVariants({
                 variant: textoOscuro ? "outline" : "ghostLight",
                 size: "lg",
