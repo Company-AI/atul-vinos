@@ -52,25 +52,50 @@ export function rateLimit(
   };
 }
 
-/** IP del cliente detrás de proxy. */
 /**
  * La IP de quien hace el pedido, para contar intentos por visitante.
  *
- * Se mira primero la cabecera que pone Cloudflare, y no por preferencia sino
- * porque es la única que no se puede falsear: Cloudflare la escribe él y pisa
- * cualquier valor que mande el cliente. X-Forwarded-For, en cambio, se va
- * encadenando, y un pedido que ya trae una puesta a mano deja su invento
- * primero en la fila. Con eso alcanza para esquivar el límite de intentos:
- * basta cambiar el valor en cada pedido para parecer siempre alguien nuevo.
+ * El detalle que importa: NINGUNA cabecera de IP es confiable por sí misma.
+ * Las pone quien manda el pedido, y el servidor no tiene forma de distinguir
+ * la que puso un proxy de la que inventó el cliente. Lo único confiable es
+ * saber QUÉ proxy tenemos adelante y leer lo que ese proxy escribe.
  *
- * Queda como respaldo para cuando no hay Cloudflare delante, que es el caso
- * de desarrollo y el de hoy en producción.
+ * Por eso hay un interruptor:
+ *
+ *   DETRAS_DE_CLOUDFLARE=1  Cloudflare está adelante. Vale cf-connecting-ip,
+ *                           que Cloudflare escribe él y pisa cualquier valor
+ *                           que haya mandado el cliente.
+ *
+ *   sin esa variable        Sólo está Caddy. Se usa la ÚLTIMA entrada de
+ *                           X-Forwarded-For, que es la que agregó Caddy con
+ *                           la IP real de quien se conectó. La PRIMERA no
+ *                           sirve: si el cliente manda "X-Forwarded-For:
+ *                           1.2.3.4", Caddy le agrega la real detrás y queda
+ *                           "1.2.3.4, <real>". Leer la primera es leer el
+ *                           invento del cliente.
+ *
+ * Antes se leía cf-connecting-ip siempre, también sin Cloudflare adelante.
+ * Probado contra el entorno local: tres pedidos del mismo cliente con tres
+ * valores inventados daban tres visitantes distintos. Con eso se esquiva el
+ * limite de intentos de ingreso, se infla el contador de visitas y se
+ * falsean las IP de los registros de auditoría.
+ *
+ * AVISO para el día que se encienda Cloudflare: el origen tiene que dejar de
+ * aceptar conexiones que no vengan de Cloudflare. Si se puede entrar por la
+ * IP del servidor salteándolo, cf-connecting-ip vuelve a ser inventable y
+ * este arreglo no sirve de nada.
  */
 export function clientIp(headers: Headers): string {
-  return (
-    headers.get("cf-connecting-ip")?.trim() ||
-    headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    headers.get("x-real-ip") ||
-    "desconocida"
-  );
+  if (process.env.DETRAS_DE_CLOUDFLARE === "1") {
+    const cf = headers.get("cf-connecting-ip")?.trim();
+    if (cf) return cf;
+  }
+
+  const cadena = headers.get("x-forwarded-for");
+  if (cadena) {
+    const ultima = cadena.split(",").pop()?.trim();
+    if (ultima) return ultima;
+  }
+
+  return headers.get("x-real-ip")?.trim() || "desconocida";
 }
