@@ -14,6 +14,11 @@
  *   - "espumantes" → hay seis cargados (/vinos?tipo=ESPUMANTE).
  *   - "champagne" NO se nombra, aunque el cliente lo mencionó: la búsqueda
  *     no devuelve nada y mandaríamos gente a una pantalla vacía.
+ *   - "Envío gratis en Río Cuarto y despachamos a todo el país" va con la
+ *     coma implícita a propósito: el envío gratis es SÓLO en Río Cuarto, y a
+ *     todo el país se despacha, no se regala. Afuera es gratis recién a
+ *     partir de un monto, que la página de Envíos dice. Prometer envío gratis
+ *     a todo el país sería mentir en la pantalla más visible del sitio.
  *   - el botón NO va a /box, que sigue diciendo "Todavía no hay box". Va a
  *     /contacto, que además es como se vende un regalo empresarial: por
  *     cantidad y con presupuesto.
@@ -35,7 +40,7 @@ const SLIDE = {
   title: "Regalos de fin de año.",
   titleAccent: "Listos para entregar.",
   subtitle:
-    "Cajas de una o dos botellas, con tintos o espumantes y su tarjeta. Armamos la selección con vos y despachamos a todo el país.",
+    "Cajas de una, dos o tres botellas, con tintos o espumantes y su tarjeta. Envío gratis en Río Cuarto y despachamos a todo el país.",
   ctaPrimary: { label: "Pedí tu presupuesto", href: "" }, // se completa abajo
   ctaSecondary: { label: "Ver la selección", href: "/vinos" },
   media: {
